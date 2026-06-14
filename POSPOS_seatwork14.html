@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Grid + Flex Layout</title>
+<!--Hello sir! I know there are missing links on my webpage, -->
+  <style>
+
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      color: #111827;
+    }
+
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      grid-template-areas:
+        "header"
+        "hero"
+        "cards"
+        "about"
+        "gallery"
+        "sidebar-section"
+        "footer";
+      gap: 0;
+    }
+
+    .site-header    { grid-area: header; }
+    .hero-section   { grid-area: hero; }
+    .cards-section  { grid-area: cards; }
+    .about-section  { grid-area: about; }
+    .gallery-section { grid-area: gallery; }
+    .sidebar-section { grid-area: sidebar-section; }
+    .site-footer    { grid-area: footer; }
+
+
+    .site-header {
+      background: #0d1b3e;
+      padding: 0 30px;
+      height: 64px;
+
+    
+      display: flex;
+      align-items: center;
+      justify-content: space-between; 
+    }
+
+    .site-header .logo {
+      color: white;
+      font-size: 20px;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 24px;
+    }
+
+    .nav-links a {
+      color: #ccc;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .nav-links a:hover {
+      color: white;
+    }
+
+
+
+    .hero-section {
+      background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+      height: 100vh;
+      color: white;
+      text-align: center;
+
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+
+      padding: 20px;
+    }
+
+    .hero-section h1 {
+      font-size: 52px;
+      font-weight: 800;
+      margin-bottom: 16px;
+      line-height: 1.1;
+    }
+
+    .hero-section h1 span {
+      color: #f97316;
+    }
+
+    .hero-section p {
+      font-size: 18px;
+      opacity: 0.85;
+      margin-bottom: 32px;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 16px;
+    }
+
+    .btn {
+      padding: 12px 28px;
+      border-radius: 6px;
+      font-size: 15px;
+      font-weight: bold;
+      text-decoration: none;
+      display: inline-block;
+      transition: transform 0.2s;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: #f97316;
+      color: white;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: white;
+      border: 2px solid white;
+    }
+
+
+    .cards-section {
+      background: #f9fafb;
+      padding: 80px 20px;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .section-header h2 {
+      font-size: 32px;
+      font-weight: 800;
+      color: #111827;
+      margin-bottom: 10px;
+    }
+
+    .section-header p {
+      font-size: 16px;
+      color: #6b7280;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .feature-card {
+      background: white;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 28px 20px;
+      text-align: center;
+
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.10);
+    }
+
+    .feature-card.first {
+      order: -1;
+    }
+
+    .card-icon {
+      font-size: 36px;
+      margin-bottom: 14px;
+    }
+
+    .feature-card h3 {
+      font-size: 16px;
+      color: #111827;
+      margin-bottom: 8px;
+    }
+
+    .feature-card p {
+      font-size: 13px;
+      color: #6b7280;
+      line-height: 1.6;
+    }
+
+
+    .about-section {
+      padding: 80px 20px;
+      max-width: 1000px;
+      margin: 0 auto;
+
+      /* Flexbox container */
+      display: flex;
+      align-items: center;
+      gap: 40px;
+    }
+
+    .about-text {
+      flex-grow: 2;
+    }
+
+    .about-text span {
+      font-size: 12px;
+      font-weight: bold;
+      color: #3b82f6;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .about-text h2 {
+      font-size: 30px;
+      font-weight: 800;
+      margin-bottom: 14px;
+      line-height: 1.2;
+    }
+
+    .about-text h2 em {
+      color: #f97316;
+      font-style: normal;
+    }
+
+    .about-text p {
+      font-size: 14px;
+      color: #6b7280;
+      line-height: 1.7;
+      margin-bottom: 18px;
+    }
+
+    .about-text ul {
+      list-style: none;
+      margin-bottom: 24px;
+    }
+
+    .about-text ul li {
+      font-size: 14px;
+      color: #374151;
+      margin-bottom: 6px;
+    }
+
+    .about-image {
+      flex-grow: 1;
+    }
+
+    .about-image img {
+      width: 100%;
+      border-radius: 12px;
+      box-shadow: 0 8px 28px rgba(0,0,0,0.15);
+    }
+
+
+    .gallery-section {
+      background: #f0f4ff;
+      padding: 80px 20px;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 20px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .gallery-card {
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+      text-align: center;
+      padding: 20px;
+      font-size: 13px;
+      color: #374151;
+    }
+
+    .gallery-card .gallery-icon {
+      font-size: 40px;
+      margin-bottom: 10px;
+    }
+
+
+    .sidebar-section {
+      padding: 60px 20px;
+      background: #f9fafb;
+    }
+
+    .sidebar-layout {
+      display: grid;
+      grid-template-columns: 250px 1fr;
+      grid-template-areas:
+        "sidebar main";
+      gap: 32px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .sidebar {
+      grid-area: sidebar;
+      background: #0d1b3e;
+      color: white;
+      border-radius: 10px;
+      padding: 28px 20px;
+    }
+
+    .sidebar h3 {
+      font-size: 16px;
+      margin-bottom: 20px;
+      color: #f97316;
+    }
+
+    .sidebar ul {
+      list-style: none;
+    }
+
+    .sidebar ul li {
+      margin-bottom: 12px;
+    }
+
+    .sidebar ul li a {
+      color: #ccc;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .sidebar ul li a:hover {
+      color: white;
+    }
+
+    .main-content {
+      grid-area: main;
+      background: white;
+      border-radius: 10px;
+      padding: 28px 24px;
+      border: 1px solid #e5e7eb;
+    }
+
+    .main-content h3 {
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 12px;
+      color: #111827;
+    }
+
+    .main-content p {
+      font-size: 14px;
+      color: #6b7280;
+      line-height: 1.7;
+      margin-bottom: 12px;
+    }
+
+    .centered-box {
+      display: grid;
+      place-items: center;
+      background: #eff6ff;
+      border-radius: 8px;
+      padding: 24px;
+      margin-top: 16px;
+      text-align: center;
+      font-size: 13px;
+      color: #3b82f6;
+    }
+
+
+    .site-footer {
+      background: #111827;
+      color: #9ca3af;
+      padding-top: 60px;
+    }
+
+    .footer-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 20px;
+      justify-content: space-between;
+    }
+
+    .footer-col {
+      flex: 1 1 200px;
+    }
+
+    .footer-col h3 {
+      color: white;
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+
+    .footer-col h4 {
+      color: white;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 14px;
+    }
+
+    .footer-col p {
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .footer-col ul {
+      list-style: none;
+    }
+
+    .footer-col ul li {
+      margin-bottom: 8px;
+      font-size: 13px;
+    }
+
+    .footer-col a {
+      color: #9ca3af;
+      text-decoration: none;
+    }
+
+    .footer-col a:hover {
+      color: white;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid #374151;
+      text-align: center;
+      padding: 20px;
+      margin-top: 48px;
+      font-size: 13px;
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="page-grid">
+
+    <header class="site-header">
+      <a href="#" class="logo">MyPortfolio</a>
+      <ul class="nav-links">
+        <li><a href="#">Home</a></li>
+        <li><a href="#cards">Services</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="https://www.facebook.com/share/17xuN49LLg/">Contact</a></li>
+      </ul>
+    </header>
+
+
+    <section class="hero-section">
+      <h1>Build Beautiful Websites. <span>Fast.</span></h1>
+      <p>Full-stack web developer in training. Based in Davao City, Philippines.</p>
+      <div class="hero-btns">
+        <a href="#" class="btn btn-primary">View My Work</a> 
+        <a href="https://www.facebook.com/share/17xuN49LLg/" class="btn btn-outline">Contact Me</a>
+      </div>
+    </section>
+
+    <section class="cards-section" id="cards">
+      <div class="section-header">
+        <h2>What I Can Build</h2>
+        <p>Full-stack skills for modern web projects</p>
+      </div>
+
+      <div class="card-grid">
+
+        <div class="feature-card">
+          <div class="card-icon">🌐</div>
+          <h3>Responsive Websites</h3>
+          <p>Clean layouts that look great on any screen size using HTML, CSS, and Flexbox.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="card-icon">⚡</div>
+          <h3>JavaScript Interactivity</h3>
+          <p>Dynamic interfaces, form validation, DOM manipulation, and smooth animations.</p>
+        </div>
+
+        <div class="feature-card first">
+          <div class="card-icon">⭐</div>
+          <h3>Featured Card</h3>
+          <p>This card was last in the HTML but moved to first position using order: -1 !</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="card-icon">📡</div>
+          <h3>AJAX & Live Data</h3>
+          <p>Fetch real-time data from APIs and display it without page reloads.</p>
+        </div>
+
+      </div>
+    </section>
+
+
+    <section class="about-section">
+
+      <div class="about-text" id="about"> 
+        <span>About Me</span>
+        <h2>Turning Ideas Into <em>Digital Reality</em></h2>
+        <p>
+          I am a 1st-year BS Information Technology student at Ateneo de Davao University.
+          Passionate about front-end development and building web apps that solve real problems.
+        </p>
+        <ul>
+          <li>✓ HTML · CSS · JavaScript · jQuery</li>
+          <li>✓ Responsive Design & Flexbox</li>
+          <li>✓ CSS Grid Layout</li>
+        </ul>
+        <a href="https://www.facebook.com/share/17xuN49LLg/" class="btn btn-primary">Work With Me</a>
+      </div>
+
+      <!-- image side: flex-grow:1 (half the space of text) -->
+      <div class="about-image">
+        <img src="https://lh3.googleusercontent.com/a/ACg8ocJgiOGYEYs9-9A8-EOa8RH84BQ8MykYRrra1UmSKqfNKbyAvRIG=s288-c-no" alt="Profile photo" />
+      </div>
+
+    </section>
+
+    <section class="gallery-section">
+      <div class="section-header">
+        <h2>My Gallery</h2>
+        <p>Resize the browser — cards rearrange automatically! No media queries needed.</p>
+      </div>
+
+      <div class="gallery-grid">
+        <div class="gallery-card"><div class="gallery-icon">🖼️</div>Project 1</div>
+        <div class="gallery-card"><div class="gallery-icon">🎨</div>Project 2</div>
+        <div class="gallery-card"><div class="gallery-icon">💻</div>Project 3</div>
+        <div class="gallery-card"><div class="gallery-icon">📱</div>Project 4</div>
+        <div class="gallery-card"><div class="gallery-icon">🌟</div>Project 5</div>
+        <div class="gallery-card"><div class="gallery-icon">🚀</div>Project 6</div>
+      </div>
+    </section>
+
+    <section class="sidebar-section">
+      <div class="section-header">
+        <h2>Sidebar Layout Demo</h2>
+        <p>Two-column grid: 250px sidebar + 1fr main content</p>
+      </div>
+
+  
+      <div class="sidebar-layout">
+
+        <div class="sidebar">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#">Projects</a></li>
+            <li><a href="#">Skills</a></li>
+            <li><a href="https://www.facebook.com/share/17xuN49LLg/">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="main-content">
+          <h3>Main Content Area</h3>
+          <p>
+            This is the main content area. It uses <strong>grid-area: main</strong> and takes
+            all the remaining space using <strong>1fr</strong>.
+          </p>
+          <p>
+            The sidebar on the left is fixed at <strong>250px</strong>. As the page grows,
+            the main content grows but the sidebar stays the same width.
+          </p>
+
+          <div class="centered-box">
+            ✅ BONUS: This box uses <strong>place-items: center</strong> — centers content horizontally AND vertically in ONE line!
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <footer class="site-footer">
+      <div class="footer-container">
+
+        <div class="footer-col">
+          <h3>MyPortfolio</h3>
+          <p>Building great web experiences, one line of code at a time.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Services</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="https://www.facebook.com/share/17xuN49LLg/">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li>Davao City, Philippines</li>
+            <li>gpospos@addu.edu.ph</li>
+            <li>+63 956 476 1083</li>
+          </div>
+      </div>
+
+      <div class="footer-bottom">
+        &copy; 2026 MyPortfolio. All rights reserved.
+      </div>
+    </footer>
+
+  </div>
+
+</body>
+</html>

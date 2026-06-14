@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact Form</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f0f0;
+      display: flex;
+      justify-content: center;
+      padding: 40px 16px;
+    }
+
+    .card {
+      background: white;
+      padding: 32px;
+      border-radius: 10px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+      width: 100%;
+      max-width: 480px;
+    }
+
+    h1 {
+      font-size: 24px;
+      color: #0d1b3e;
+      margin-bottom: 4px;
+    }
+
+    p.sub {
+      color: #666;
+      font-size: 14px;
+      margin-bottom: 24px;
+    }
+
+    #formMsg {
+      display: none;
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-size: 14px;
+      margin-bottom: 16px;
+    }
+
+    #formMsg.success {
+      display: block;
+      background: #e6f4ec;
+      color: #1e6b3c;
+      border-left: 3px solid #1e6b3c;
+    }
+
+    #formMsg.error {
+      display: block;
+      background: #fdf0ee;
+      color: #c0392b;
+      border-left: 3px solid #c0392b;
+    }
+
+    .field {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      color: #444;
+      margin-bottom: 5px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+      box-sizing: border-box;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: #0d1b3e;
+      outline: none;
+    }
+
+    .err-msg {
+      display: none;
+      font-size: 12px;
+      color: #c0392b;
+      margin-top: 4px;
+    }
+
+    .err-msg.show {
+      display: block;
+    }
+
+    button {
+      width: 100%;
+      padding: 11px;
+      background: #0d1b3e;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 15px;
+      cursor: pointer;
+      margin-top: 4px;
+    }
+
+    button:hover {
+      background: #1a2d5a;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Contact Us</h1>
+    <p class="sub">Fill in the form and we'll get back to you.</p>
+
+    <div id="formMsg"></div>
+
+    <div class="field">
+      <label for="name">Full Name *</label>
+      <input type="text" id="name" placeholder="e.g. Arlott Lakas" />
+      <p class="err-msg" id="nameErr">Please enter your name.</p>
+    </div>
+
+    <div class="field">
+      <label for="email">Email Address *</label>
+      <input type="email" id="email" placeholder="e.g. arlakas@gmail.com" />
+      <p class="err-msg" id="emailErr">Please enter your email.</p>
+    </div>
+
+    <div class="field">
+      <label for="subject">Course</label>
+      <select id="subject">
+        <option value="">-- Select --</option>
+        <option value="BSIT">BSIT</option>
+        <option value="BSCS">BSCS</option>
+        <option value="BSIS">BSIS</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="message">Message *</label>
+      <textarea id="message" rows="4" placeholder="Your message..."></textarea>
+      <p class="err-msg" id="messageErr">Please enter your message.</p>
+    </div>
+
+    <button onclick="handleSubmit()">Send Message</button>
+  </div>
+
+  <script>
+    function handleSubmit() {
+
+      
+      var name    = document.getElementById("name").value.trim();
+      var email   = document.getElementById("email").value.trim();
+      var message = document.getElementById("message").value.trim();
+
+      
+      document.getElementById("nameErr").classList.remove("show");
+      document.getElementById("emailErr").classList.remove("show");
+      document.getElementById("messageErr").classList.remove("show");
+
+      var msg = document.getElementById("formMsg");
+      msg.className = "";
+      msg.style.display = "none";
+
+      var valid = true;
+
+      
+      if (name === "") {
+        document.getElementById("nameErr").classList.add("show");
+        valid = false;
+      }
+      if (email === "") {
+        document.getElementById("emailErr").classList.add("show");
+        valid = false;
+      }
+      if (message === "") {
+        document.getElementById("messageErr").classList.add("show");
+        valid = false;
+      }
+
+      
+      if (!valid) {
+        msg.textContent = "Please fill in all required fields.";
+        msg.className = "error";
+        return;
+      }
+
+      
+      msg.textContent = "Message sent! Thank you, " + name + ".";
+      msg.className = "success";
+
+      
+      document.getElementById("name").value = "";
+      document.getElementById("email").value = "";
+      document.getElementById("subject").value = "";
+      document.getElementById("message").value = "";
+    }
+  </script>
+</body>
+</html>

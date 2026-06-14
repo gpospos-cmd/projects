@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>To-Do List</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f0f0;
+      display: flex;
+      justify-content: center;
+      padding: 40px 16px;
+    }
+
+    .card {
+      background: white;
+      padding: 32px;
+      border-radius: 10px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+      width: 100%;
+      max-width: 480px;
+    }
+
+    h1 {
+      font-size: 24px;
+      color: #0d1b3e;
+      margin-bottom: 4px;
+    }
+
+    #counter {
+      font-size: 14px;
+      color: #666;
+      margin-bottom: 20px;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    #taskInput {
+      flex: 1;
+      padding: 10px 12px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    #taskInput:focus {
+      border-color: #0d1b3e;
+      outline: none;
+    }
+
+    #addBtn {
+      padding: 10px 16px;
+      background: #0d1b3e;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    #addBtn:hover {
+      background: #1a2d5a;
+    }
+
+    #taskList {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    #taskList li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+
+    #taskList li.done {
+      color: #aaa;
+      text-decoration: line-through;
+      background: #f9f9f9;
+    }
+
+    .task-text {
+      flex: 1;
+    }
+
+    .check-btn {
+      background: none;
+      border: none;
+      font-size: 18px;
+      cursor: pointer;
+      margin-left: 8px;
+      color: #1e6b3c;
+    }
+
+    .delete-btn {
+      background: none;
+      border: none;
+      font-size: 18px;
+      cursor: pointer;
+      margin-left: 4px;
+      color: #c0392b;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>My To-Do List</h1>
+    <p id="counter">0 tasks remaining</p>
+
+    <div class="input-row">
+      <input type="text" id="taskInput" placeholder="Enter a task..." />
+      <button id="addBtn" onclick="addTask()">Add</button>
+    </div>
+
+    <ul id="taskList"></ul>
+  </div>
+
+  <script>
+    function addTask() {
+      
+      var input = document.getElementById("taskInput");
+      var text = input.value.trim();
+
+      
+      if (text === "") {
+        return;
+      }
+
+      
+      var li = document.createElement("li");
+
+      var span = document.createElement("span");
+      span.className = "task-text";
+      span.textContent = text;
+
+      
+      var checkBtn = document.createElement("button");
+      checkBtn.className = "check-btn";
+      checkBtn.textContent = "✓";
+      checkBtn.onclick = function() {
+        li.classList.toggle("done");
+        updateCounter();
+      };
+
+      
+      var deleteBtn = document.createElement("button");
+      deleteBtn.className = "delete-btn";
+      deleteBtn.textContent = "✗";
+      deleteBtn.onclick = function() {
+        li.remove();
+        updateCounter();
+      };
+
+     
+      li.appendChild(span);
+      li.appendChild(checkBtn);
+      li.appendChild(deleteBtn);
+
+      
+      document.getElementById("taskList").appendChild(li);
+
+      
+      input.value = "";
+
+      
+      updateCounter();
+    }
+
+    function updateCounter() {
+      
+      var allItems = document.querySelectorAll("#taskList li");
+      var doneItems = document.querySelectorAll("#taskList li.done");
+      var remaining = allItems.length - doneItems.length;
+
+      document.getElementById("counter").textContent = remaining + " tasks remaining";
+    }
+
+    
+    document.getElementById("taskInput").addEventListener("keypress", function(e) {
+      if (e.key === "Enter") {
+        addTask();
+      }
+    });
+  </script>
+</body>
+</html>
